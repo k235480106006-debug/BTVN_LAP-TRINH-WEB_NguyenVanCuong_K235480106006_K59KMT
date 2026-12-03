@@ -79,12 +79,14 @@ Mở Windows PowerShell với quyền quản trị viên (*Run as Administrator*
 ```powershell
 wsl --install -d Ubuntu
 ```
+<img width="949" height="218" alt="1d852a82-56b8-4a63-abf5-14f27e9ac79b" src="https://github.com/user-attachments/assets/bd241df0-a023-46eb-b463-7ef805dbe8fa" />
 
 Sau khi khởi động Ubuntu và khởi tạo tài khoản quản trị (`cuong`), tiến hành cập nhật chỉ mục gói phần mềm của hệ điều hành:
 
 ```bash
 sudo apt update \\\&\\\& sudo apt install -y curl git
 ```
+
 
 #### Bước 2: Cài đặt Docker Engine và Docker Compose
 
@@ -102,7 +104,8 @@ Kiểm tra phiên bản hệ điều hành Ubuntu, Docker Engine và Docker Comp
 lsb\\\_release -a \\\&\\\& docker --version \\\&\\\& docker compose version
 ```
 
-!\[Minh chứng cài đặt WSL2 Ubuntu và Docker Engine](images/02-wsl-docker.png)
+<img width="527" height="260" alt="Screenshot 2026-12-03 205100" src="https://github.com/user-attachments/assets/d6b48a74-9bf4-45c7-9202-4c527c801151" />
+
 
 \---
 
@@ -116,7 +119,9 @@ lsb\\\_release -a \\\&\\\& docker --version \\\&\\\& docker compose version
    * **Tên miền phụ 2:** `web2.phongtronguyenvancuong.online` $\\rightarrow$ Service: `HTTP://nginx:80`
 4. Hệ thống DNS của Cloudflare tự động sinh 02 bản ghi `CNAME` tương ứng cho `web1` và `web2` trỏ về địa chỉ Tunnel UUID (`<tunnel-id>.cfargotunnel.com`) với chế độ Proxy (đám mây cam) được bật sẵn để cung cấp chứng chỉ SSL/TLS tự động.
 
-!\[Minh chứng cấu hình Cloudflare Tunnel và DNS đa tên miền](images/01-cloudflare-tunnel.png)
+<img width="955" height="140" alt="Screenshot 2026-12-03 211148" src="https://github.com/user-attachments/assets/57c33a76-1d29-4a21-b81f-30fffa197606" />
+
+
 
 \---
 
@@ -200,7 +205,11 @@ docker compose ps
 
 Kết quả xác nhận cả 05 container đều đạt trạng thái `Up` và kết nối thông suốt với nhau:
 
-!\[Minh chứng trạng thái 5 container Docker Compose hoạt động](images/03-docker-ps.png)
+<img width="895" height="209" alt="Screenshot 2026-12-03 211332" src="https://github.com/user-attachments/assets/964dd678-fbbc-44b4-aab0-92659122cc42" />
+
+<img width="1273" height="469" alt="Screenshot 2026-12-03 213957" src="https://github.com/user-attachments/assets/bb0b7c40-50aa-488f-9758-da7bfa87a309" />
+
+
 
 \---
 
@@ -286,7 +295,14 @@ Mã nguồn trang chủ của Website 2 (`sites/site2/index.html`) hiển thị 
 
 Kiểm thử truy cập thực tế trên trình duyệt tại địa chỉ `https://web2.phongtronguyenvancuong.online` cho thấy chứng chỉ bảo mật HTTPS hoạt động hợp lệ và hiển thị chính xác nội dung của Virtual Host thứ hai:
 
-!\[Minh chứng Website 2 vận hành thực tế qua tên miền thật](images/08-web2-domain.png)
+<img width="1274" height="767" alt="Screenshot 2026-12-03 213212" src="https://github.com/user-attachments/assets/e9a40537-e76d-4eb1-8597-07e1ad5383c6" />
+
+<img width="1274" height="599" alt="Screenshot 2026-12-03 213312" src="https://github.com/user-attachments/assets/44cba61c-5b42-49f6-96b0-60a3e89e828d" />
+
+
+<img width="1276" height="735" alt="Screenshot 2026-12-03 213627" src="https://github.com/user-attachments/assets/64552eda-3238-4d41-b33b-90bd6da8d046" />
+
+
 
 \---
 
@@ -366,7 +382,6 @@ return msg;
 
 3. **Node `http response` (`JSON 200 OK`):** Đóng gói đối tượng `msg.payload` thành chuỗi JSON chuẩn hóa và phản hồi về cho Client với mã trạng thái `HTTP 200 OK`.
 
-!\[Minh chứng luồng xử lý RESTful API trên Node-RED](images/04-nodered-flow.png)
 
 \---
 
@@ -511,7 +526,8 @@ Trang giao diện Website 1 (`sites/site1/index.html`) hiển thị đầy đủ
 1. **Truy cập trang chủ Website 1 qua tên miền thật (`https://web1.phongtronguyenvancuong.online`):**  
 Khi tải trang, trình duyệt tự động gửi yêu cầu tới `/api/quylop` và hiển thị toàn bộ danh sách 06 thành viên cùng thống kê quỹ lớp:
 
-!\[Minh chứng Website 1 hoạt động trên tên miền thật](images/05-web1-domain.png)
+<img width="1274" height="767" alt="Screenshot 2026-12-03 213212" src="https://github.com/user-attachments/assets/cfcf8fa0-4c34-427e-8dd8-3c416a51e6da" />
+
 
 2. **Kiểm thử chức năng tìm kiếm và lọc dữ liệu động qua API:**  
 Khi nhập từ khóa tìm kiếm hoặc điều chỉnh mức tiền đóng tối thiểu và nhấn **Gọi API \& Lọc dữ liệu**, giao diện cập nhật ngay danh sách và số liệu thống kê mới từ Node-RED mà không cần tải lại toàn bộ trang web:
@@ -521,7 +537,8 @@ Khi nhập từ khóa tìm kiếm hoặc điều chỉnh mức tiền đóng t�
 3. **Kiểm tra gói tin HTTP và dữ liệu JSON phản hồi bằng Chrome DevTools (Network):**  
 Quan sát tab Network cho thấy yêu cầu `GET /api/quylop` trả về mã trạng thái **`200 OK`**, định dạng `application/json; charset=utf-8` và không phát sinh bất kỳ lỗi CORS hay Mixed Content nào:
 
-!\[Minh chứng kiểm tra API trạng thái 200 OK trên DevTools](images/07-api-devtools.png)
+<img width="1274" height="599" alt="Screenshot 2026-12-03 213312" src="https://github.com/user-attachments/assets/9a057adb-7224-4788-af16-3dfd4e327749" />
+
 
 \---
 
