@@ -1,0 +1,57 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: cuong_nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./sites:/usr/share/nginx/html:ro
+    depends_on:
+      - nodered
+    networks: [webnet]
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: cuong_nodered
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered_data:/data
+    networks: [webnet]
+
+  mariadb:
+    image: mariadb:lts
+    container_name: cuong_mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASS}
+      MARIADB_DATABASE: btl_web_cuong
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks: [webnet]
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: cuong_phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mariadb
+    depends_on:
+      - mariadb
+    networks: [webnet]
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cuong_cloudflared
+    command: tunnel --no-autoupdate run --token ${CF_TUNNEL_TOKEN}
+    depends_on:
+      - nginx
+    networks: [webnet]
+
+networks:
+  webnet:
+
+volumes:
+  nodered_data:
+  mariadb_data:

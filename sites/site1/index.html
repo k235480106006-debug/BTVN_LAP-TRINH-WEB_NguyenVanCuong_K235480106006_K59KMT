@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web 1 - Quản lý Quỹ Lớp | Nguyễn Văn Cương</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #0f172a; background: #f8fafc; padding: 24px 16px; }
+    .container { max-width: 920px; margin: 0 auto; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; }
+    h1 { font-size: 1.35rem; margin: 0 0 12px; color: #1e3a8a; }
+    h2 { font-size: 1.1rem; margin: 0 0 12px; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; background: #f1f5f9; padding: 14px; border-radius: 8px; }
+    .info-item span { display: block; font-size: 0.85rem; color: #475569; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 16px; }
+    .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 180px; }
+    label { font-size: 0.9rem; font-weight: 600; }
+    input { height: 44px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
+    button { height: 44px; padding: 0 20px; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1e40af; }
+    .stats { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; font-weight: 600; color: #1d4ed8; }
+    .status { margin-bottom: 12px; color: #475569; font-size: 0.95rem; }
+    .status.error { color: #b91c1c; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid #cbd5e1; }
+    th { background: #f1f5f9; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; background: #dbeafe; color: #1e3a8a; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>WEBSITE 1 — CỔNG DỊCH VỤ &amp; TÍCH HỢP RESTFUL API</h1>
+      <div class="info-grid">
+        <div class="info-item"><span>Họ và tên sinh viên</span><strong>Nguyễn Văn Cương</strong></div>
+        <div class="info-item"><span>Mã sinh viên</span><strong>K235480106006</strong></div>
+        <div class="info-item"><span>Lớp</span><strong>K59KMT</strong></div>
+        <div class="info-item"><span>Tên học phần</span><strong>Lập Trình Web</strong></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Tra cứu &amp; Xếp loại Đóng góp Quỹ lớp (Endpoint: <code>/api/quylop</code>)</h2>
+      <div class="controls">
+        <div class="field">
+          <label for="keyword">Tìm theo họ tên</label>
+          <input id="keyword" type="text" placeholder="Ví dụ: Cương, Minh..." />
+        </div>
+        <div class="field">
+          <label for="minMoney">Mức đóng tối thiểu (VNĐ)</label>
+          <input id="minMoney" type="number" value="0" min="0" step="50000" />
+        </div>
+        <button id="btnFetch" type="button">Gọi API &amp; Lọc dữ liệu</button>
+      </div>
+      <p id="statusText" class="status">Đang sẵn sàng tải dữ liệu...</p>
+      <div id="statsBar" class="stats"></div>
+      <table>
+        <thead><tr><th>STT</th><th>Họ và tên</th><th>Số tiền đóng (VNĐ)</th><th>Xếp loại</th></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+  </main>
+  <script>
+    const statusText = document.getElementById("statusText");
+    const statsBar = document.getElementById("statsBar");
+    const tableBody = document.getElementById("tableBody");
+    async function loadApiData() {
+      const kw = encodeURIComponent(document.getElementById("keyword").value.trim());
+      const min = encodeURIComponent(document.getElementById("minMoney").value || 0);
+      const url = `/api/quylop?keyword=${kw}&min=${min}`;
+      statusText.className = "status";
+      statusText.textContent = `Đang gửi yêu cầu GET tới ${url}...`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        statusText.textContent = `Trạng thái API: ok=${data.ok} | Thông báo: "${data.msg}"`;
+        statsBar.innerHTML = `<span>Số thành viên: ${data.thong_ke.so_thanh_vien}</span><span>Tổng quỹ: ${data.thong_ke.tong_quy.toLocaleString("vi-VN")} đ</span><span>Trung bình: ${data.thong_ke.trung_binh.toLocaleString("vi-VN")} đ</span>`;
+        tableBody.innerHTML = data.dssv.map((sv, i) => `<tr><td>${i + 1}</td><td><strong>${sv.name}</strong></td><td>${sv.money.toLocaleString("vi-VN")} đ</td><td><span class="badge">${sv.hang}</span></td></tr>`).join("");
+      } catch (err) {
+        statusText.className = "status error";
+        statusText.textContent = `Lỗi khi gọi API: ${err.message}`;
+      }
+    }
+    document.getElementById("btnFetch").addEventListener("click", loadApiData);
+    window.addEventListener("DOMContentLoaded", loadApiData);
+  </script>
+</body>
+</html>

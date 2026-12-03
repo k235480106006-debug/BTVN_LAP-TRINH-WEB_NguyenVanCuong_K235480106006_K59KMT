@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web 2 - Kiến trúc Microservices | Nguyễn Văn Cương</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #0f172a; background: #f0fdf4; padding: 24px 16px; }
+    .container { max-width: 880px; margin: 0 auto; }
+    .banner { background: #065f46; color: #fff; border-radius: 10px; padding: 24px; margin-bottom: 20px; }
+    .banner h1 { margin: 0 0 8px; font-size: 1.4rem; }
+    .banner p { margin: 0; color: #d1fae5; }
+    .card { background: #fff; border: 1px solid #a7f3d0; border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .box { background: #ecfdf5; padding: 12px 14px; border-radius: 8px; }
+    .box span { display: block; font-size: 0.85rem; color: #047857; }
+    ul { padding-left: 20px; margin: 8px 0 0; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="banner">
+      <h1>WEBSITE 2 — HỒ SƠ KỸ THUẬT &amp; KIẾN TRÚC TRIỂN KHAI</h1>
+      <p>Vận hành độc lập trên Virtual Host thứ hai qua Nginx Reverse Proxy &amp; Cloudflare Tunnel</p>
+    </header>
+    <section class="card">
+      <h2>Thông tin sinh viên thực hiện</h2>
+      <div class="grid">
+        <div class="box"><span>Họ và tên</span><strong>Nguyễn Văn Cương</strong></div>
+        <div class="box"><span>Mã sinh viên</span><strong>K235480106006</strong></div>
+        <div class="box"><span>Lớp</span><strong>K59KMT</strong></div>
+        <div class="box"><span>Tên học phần</span><strong>Lập Trình Web</strong></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Các dịch vụ Microservices đang hoạt động</h2>
+      <ul>
+        <li><strong>Nginx:</strong> Reverse Proxy phân tách 02 tên miền phụ và định tuyến <code>/api/</code>.</li>
+        <li><strong>Node-RED:</strong> Xử lý luồng RESTful API bằng các node <code>http in</code>, <code>function</code>, <code>http response</code>.</li>
+        <li><strong>MariaDB &amp; phpMyAdmin:</strong> Hệ quản trị CSDL quan hệ và giao diện quản trị web.</li>
+        <li><strong>Cloudflared:</strong> Đường hầm HTTPS công khai ra Internet không cần mở cổng NAT.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
